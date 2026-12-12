@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Hanken+Grotesk:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --hielo:#f6fafe;
@@ -23,6 +23,11 @@
     --display:"Italiana","Didot","Bodoni MT",Georgia,serif;
     --texto:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
   }
+  html[lang="he"]{
+    --display:"Frank Ruhl Libre","Italiana","Times New Roman",serif;
+    --texto:"Heebo","Hanken Grotesk",Arial,sans-serif;
+  }
+  html[lang="he"] *{letter-spacing:.02em!important}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
@@ -123,7 +128,7 @@
   .chip:focus-visible,.opcion-org:focus-visible{outline:2px solid var(--acero);outline-offset:3px}
   .o-escribe{margin-top:-8px;margin-bottom:6px;font-size:.85rem;color:var(--suave);letter-spacing:.08em}
 
-  .logos{display:flex;justify-content:center;gap:34px;margin:34px 0 8px}
+  .logos{direction:ltr;display:flex;justify-content:center;gap:34px;margin:34px 0 8px}
   .opcion-org{
     background:none;border:0;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:14px;
@@ -215,6 +220,12 @@
   .nota.rojo{color:var(--rojo)}
   .nota.ok{color:var(--verde-txt)}
 
+  .idiomas{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:42px}
+  .idiomas .boton{margin-top:0}
+  .idiomas .boton[lang="he"]{font-family:"Frank Ruhl Libre","Heebo",serif;font-size:1.25rem;letter-spacing:.04em;padding:12px 46px}
+  .titulo-idioma{display:flex;align-items:baseline;justify-content:center;gap:22px}
+  .titulo-idioma span[lang="he"]{font-family:"Frank Ruhl Libre","Heebo",serif}
+
   .cierre-punto{width:6px;height:6px;border-radius:50%;background:var(--rojo);margin:34px auto 0}
 
   @media (prefers-reduced-motion:reduce){
@@ -239,17 +250,26 @@
     </div>
     <h1 id="t-home">Larvas S.A.</h1>
     <p class="anio">MMXXVI</p>
-    <p class="susurro">Esta noche se decide quién merece ser recordado. Tú ya estabas en la lista.</p>
-    <button class="boton" id="btn-entrar" type="button">ir a votar</button>
+    <p class="susurro" data-i="home_susurro">Esta noche se decide quién merece ser recordado. Tú ya estabas en la lista.</p>
+    <button class="boton" id="btn-entrar" type="button" data-i="ir">ir a votar</button>
+  </section>
+
+  <!-- 1.5 · IDIOMA -->
+  <section class="escena" id="idioma" aria-labelledby="t-idioma">
+    <h2 id="t-idioma" class="titulo-idioma" dir="ltr"><span lang="es">Idioma</span><span lang="he">שפה</span></h2>
+    <div class="idiomas" dir="ltr">
+      <button class="boton" type="button" data-lang="es" lang="es">Español</button>
+      <button class="boton" type="button" data-lang="he" lang="he">עברית</button>
+    </div>
   </section>
 
   <!-- 2 · IDENTIDAD -->
   <section class="escena" id="identidad" aria-labelledby="t-id">
-    <h2 id="t-id">¿Quién eres?</h2>
-    <p class="susurro">La hermandad necesita saber quién habla. Nadie más lo sabrá.</p>
-    <input class="campo" id="nombre" type="text" maxlength="40" autocomplete="off" placeholder="tu nombre" aria-label="Tu nombre" style="margin-top:34px">
+    <h2 id="t-id" data-i="quien">¿Quién eres?</h2>
+    <p class="susurro" data-i="quien_sub">La hermandad necesita saber quién habla. Nadie más lo sabrá.</p>
+    <input class="campo" id="nombre" type="text" maxlength="40" autocomplete="off" placeholder="tu nombre" aria-label="Tu nombre" data-i-ph="nombre_ph" style="margin-top:34px">
     <p class="nota" id="nota-nombre" role="alert"></p>
-    <button class="boton" id="btn-nombre" type="button" style="margin-top:22px">continuar</button>
+    <button class="boton" id="btn-nombre" type="button" style="margin-top:22px" data-i="continuar">continuar</button>
   </section>
 
   <!-- 3 · TERNA -->
@@ -259,8 +279,8 @@
     <h2 id="t-cat"></h2>
     <div class="nominados" id="lista"></div>
     <div class="logos" id="logos" hidden></div>
-    <p class="o-escribe" id="o-escribe">o escribe otro</p>
-    <input class="campo" id="voto" type="text" maxlength="60" autocomplete="off" placeholder="tu voto" aria-label="Escribe tu voto">
+    <p class="o-escribe" id="o-escribe" data-i="o_escribe">o escribe otro</p>
+    <input class="campo" id="voto" type="text" maxlength="60" autocomplete="off" placeholder="tu voto" aria-label="Escribe tu voto" data-i-ph="voto_ph">
     <p class="nota" id="nota-voto" role="alert"></p>
     <button class="boton" id="btn-votar" type="button" style="margin-top:22px">votar</button>
   </section>
@@ -271,8 +291,8 @@
       <div class="anillo" aria-hidden="true"></div>
       <img src="logo_larvas.jpg" alt="">
     </div>
-    <h2 id="t-fin">Tu voto fue sellado.</h2>
-    <p class="susurro" id="fin-texto">El conteo es silencioso. Los resultados se revelarán en la ceremonia.</p>
+    <h2 id="t-fin" data-i="fin_t">Tu voto fue sellado.</h2>
+    <p class="susurro" id="fin-texto" data-i="fin_s">El conteo es silencioso. Los resultados se revelarán en la ceremonia.</p>
     <div class="cierre-punto" aria-hidden="true"></div>
   </section>
 
@@ -293,17 +313,17 @@ const NOMINADOS = ["Miniomo", "Canuto", "Nano7", "Ramiro", "Dami", "Kiki", "Uri"
 
 // Categorías. La de "organizacion" es la farsa: gane quien gane, vota Larvas S.A.
 const CATEGORIAS = [
-  { titulo: "Revelación del año" },
-  { titulo: "Garchado del año" },
-  { titulo: "Larper del año" },
-  { titulo: "Logro del año" },
-  { titulo: "Personaje del año" },
-  { titulo: "Creador de contenido del año" },
-  { titulo: "Judío del año" },
-  { titulo: "Predict del año" },
-  { titulo: "Pro pala" },
-  { titulo: "Organización del año", especial: "organizacion" },
-  { titulo: "Gay del año" }
+  { titulo: "Revelación del año", he: "ההתגלות של השנה" },
+  { titulo: "Garchado del año", he: "המזוין של השנה" },
+  { titulo: "Larper del año", he: "הלארפר של השנה" },
+  { titulo: "Logro del año", he: "ההישג של השנה" },
+  { titulo: "Personaje del año", he: "הדמות של השנה" },
+  { titulo: "Creador de contenido del año", he: "יוצר התוכן של השנה" },
+  { titulo: "Judío del año", he: "היהודי של השנה" },
+  { titulo: "Predict del año", he: "הפרדיקט של השנה" },
+  { titulo: "Pro pala", he: "פרו פאלה" },
+  { titulo: "Organización del año", he: "הארגון של השנה", especial: "organizacion" },
+  { titulo: "Gay del año", he: "הגיי של השנה" }
 ];
 
 // Opciones de la categoría especial (con logo)
@@ -321,10 +341,80 @@ const FORM_ENDPOINT = "";
 /* ===================================================== */
 
 const $ = id => document.getElementById(id);
-const escenas = ["home", "identidad", "terna", "fin"];
+const escenas = ["home", "idioma", "identidad", "terna", "fin"];
 const CLAVE = "larvas-awards-2026";
 
 if (location.search.includes("reset")) { try { localStorage.removeItem(CLAVE); } catch (e) {} }
+
+
+/* ---------- idiomas ---------- */
+const TXT = {
+  es: {
+    home_susurro: "Esta noche se decide quién merece ser recordado. Tú ya estabas en la lista.",
+    ir: "ir a votar",
+    quien: "¿Quién eres?",
+    quien_sub: "La hermandad necesita saber quién habla. Nadie más lo sabrá.",
+    nombre_ph: "tu nombre",
+    continuar: "continuar",
+    err_nombre: "Escribe tu nombre para continuar.",
+    terna: (i, n) => "terna " + i + " de " + n,
+    o_escribe: "o escribe otro",
+    voto_ph: "tu voto",
+    votar: "votar",
+    votado: "votado",
+    err_voto: "Elige un nombre o escribe tu voto.",
+    err_org: "Elige una organización para continuar.",
+    siempre: "siempre larvas",
+    emitido: "Voto emitido",
+    registrado: "Voto registrado: ",
+    fin_t: "Tu voto fue sellado.",
+    fin_s: "El conteo es silencioso. Los resultados se revelarán en la ceremonia.",
+    ya_t: "Ya fuiste contado.",
+    ya_s: "Tu voto ya está sellado. Ahora solo queda esperar.",
+    fallo_t: "Algo interfirió.",
+    fallo_s: "Tu voto no llegó a la hermandad. Revisa tu conexión y vuelve a intentarlo."
+  },
+  he: {
+    home_susurro: "הלילה יוחלט מי ראוי להיזכר. כבר היית ברשימה.",
+    ir: "להצביע",
+    quien: "מי אתה?",
+    quien_sub: "האחווה צריכה לדעת מי מדבר. אף אחד אחר לא ידע.",
+    nombre_ph: "השם שלך",
+    continuar: "המשך",
+    err_nombre: "יש להזין שם כדי להמשיך.",
+    terna: (i, n) => "קטגוריה " + i + " מתוך " + n,
+    o_escribe: "או הקלידו שם אחר",
+    voto_ph: "ההצבעה שלך",
+    votar: "הצבע",
+    votado: "הצבעת",
+    err_voto: "בחרו שם או הקלידו הצבעה.",
+    err_org: "בחרו ארגון כדי להמשיך.",
+    siempre: "תמיד לארבאס",
+    emitido: "ההצבעה נשלחה",
+    registrado: "ההצבעה נרשמה: ",
+    fin_t: "ההצבעה שלך נחתמה.",
+    fin_s: "הספירה שקטה. התוצאות ייחשפו בטקס.",
+    ya_t: "כבר נספרת.",
+    ya_s: "ההצבעה שלך כבר חתומה. עכשיו נותר רק לחכות.",
+    fallo_t: "משהו הפריע.",
+    fallo_s: "ההצבעה שלך לא הגיעה לאחווה. בדקו את החיבור ונסו שוב."
+  }
+};
+
+let lang = "es";
+const t = k => TXT[lang][k];
+const tituloCat = c => (lang === "he" && c.he) ? c.he : c.titulo;
+
+function aplicarIdioma() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el => { el.textContent = t(el.dataset.i); });
+  document.querySelectorAll("[data-i-ph]").forEach(el => {
+    el.placeholder = t(el.dataset.iPh);
+    el.setAttribute("aria-label", t(el.dataset.iPh));
+  });
+  $("btn-votar").textContent = t("votar");
+}
 
 let votante = "";
 let indice = 0;
@@ -347,22 +437,29 @@ function yaVoto() {
 }
 
 /* home */
-$("btn-entrar").addEventListener("click", () => {
-  if (yaVoto()) {
-    $("t-fin").textContent = "Ya fuiste contado.";
-    $("fin-texto").textContent = "Tu voto ya está sellado. Ahora solo queda esperar.";
-    mostrar("fin");
-    return;
-  }
-  mostrar("identidad");
-  $("nombre").focus();
+$("btn-entrar").addEventListener("click", () => mostrar("idioma"));
+
+/* idioma */
+document.querySelectorAll("[data-lang]").forEach(b => {
+  b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    aplicarIdioma();
+    if (yaVoto()) {
+      $("t-fin").textContent = t("ya_t");
+      $("fin-texto").textContent = t("ya_s");
+      mostrar("fin");
+      return;
+    }
+    mostrar("identidad");
+    $("nombre").focus();
+  });
 });
 
 /* identidad */
 function continuarNombre() {
   const v = $("nombre").value.trim();
   if (!v) {
-    $("nota-nombre").textContent = "Escribe tu nombre para continuar.";
+    $("nota-nombre").textContent = t("err_nombre");
     $("nota-nombre").className = "nota error";
     return;
   }
@@ -393,8 +490,8 @@ function marcarChips(valor) {
 function pintarTerna() {
   const c = CATEGORIAS[indice];
   const esOrg = c.especial === "organizacion";
-  $("t-cat").textContent = c.titulo;
-  $("conteo").textContent = "terna " + (indice + 1) + " de " + CATEGORIAS.length;
+  $("t-cat").textContent = tituloCat(c);
+  $("conteo").textContent = t("terna")(indice + 1, CATEGORIAS.length);
   pintarProgreso();
 
   $("lista").hidden = esOrg;
@@ -414,7 +511,7 @@ function pintarTerna() {
       b.className = "opcion-org " + o.clase;
       b.setAttribute("aria-pressed", "false");
       b.dataset.nombre = o.nombre;
-      b.innerHTML = '<span class="disco"><img src="' + o.logo + '" alt=""></span><span>' + o.nombre + '</span>';
+      b.innerHTML = '<span class="disco"><img src="' + o.logo + '" alt=""></span><span>' + o.nombre + '</span><span class="etiqueta"></span>';
       b.addEventListener("click", () => {
         if ($("btn-votar").disabled) return;
         orgClick = o.nombre;
@@ -426,7 +523,7 @@ function pintarTerna() {
           b.classList.remove("sacude");
           void b.offsetWidth;
           b.classList.add("sacude");
-          etiqueta(GANADOR_FIJO, "siempre larvas");
+          etiqueta(GANADOR_FIJO, t("siempre"));
         } else {
           etiqueta(GANADOR_FIJO, "");
         }
@@ -456,7 +553,7 @@ function pintarTerna() {
   $("nota-voto").textContent = "";
   $("nota-voto").className = "nota";
   $("nota-voto").classList.remove("farsa", "rojo", "ok");
-  $("btn-votar").textContent = "votar";
+  $("btn-votar").textContent = t("votar");
   $("btn-votar").classList.remove("votado");
   $("voto").classList.remove("votado");
   $("btn-votar").disabled = false;
@@ -500,7 +597,7 @@ function etiqueta(nombre, texto) {
 
 async function votarOrganizacion(c) {
   if (!orgSel) {
-    $("nota-voto").textContent = "Elige una organización para continuar.";
+    $("nota-voto").textContent = t("err_org");
     $("nota-voto").className = "nota error";
     return;
   }
@@ -509,9 +606,9 @@ async function votarOrganizacion(c) {
 
   document.querySelector('.opcion-org[data-nombre="' + GANADOR_FIJO + '"]').classList.add("verde");
   $("btn-votar").classList.add("votado");
-  $("btn-votar").textContent = "votado";
-  destello("Voto emitido");
-  nota("Voto registrado: " + GANADOR_FIJO, "ok");
+  $("btn-votar").textContent = t("votado");
+  destello(t("emitido"));
+  nota(t("registrado") + GANADOR_FIJO, "ok");
   await esperar(2600);
   avanzar();
 }
@@ -523,7 +620,7 @@ async function votar() {
 
   const v = $("voto").value.trim();
   if (!v) {
-    $("nota-voto").textContent = "Elige un nombre o escribe tu voto.";
+    $("nota-voto").textContent = t("err_voto");
     $("nota-voto").className = "nota error";
     $("voto").focus();
     return;
@@ -532,11 +629,11 @@ async function votar() {
   votos.push({ categoria: c.titulo, voto: v });
 
   $("btn-votar").classList.add("votado");
-  $("btn-votar").textContent = "votado";
+  $("btn-votar").textContent = t("votado");
   $("voto").classList.add("votado");
   document.querySelectorAll('.chip[aria-pressed="true"]').forEach(x => x.classList.add("votado"));
   $("nota-voto").textContent = "";
-  destello("Voto emitido");
+  destello(t("emitido"));
   await esperar(1400);
   avanzar();
 }
@@ -557,6 +654,7 @@ async function terminar() {
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           votante: paquete.votante,
+          idioma: lang,
           fecha: paquete.fecha,
           ...Object.fromEntries(votos.map(x => [x.categoria, x.voto])),
           organizacion_elegida_por_el_votante: (votos.find(x => x.elegido_por_el_votante) || {}).elegido_por_el_votante || ""
@@ -564,8 +662,8 @@ async function terminar() {
       });
       if (!r.ok) throw new Error("respuesta " + r.status);
     } catch (e) {
-      $("t-fin").textContent = "Algo interfirió.";
-      $("fin-texto").textContent = "Tu voto no llegó a la hermandad. Revisa tu conexión y vuelve a intentarlo.";
+      $("t-fin").textContent = t("fallo_t");
+      $("fin-texto").textContent = t("fallo_s");
       try { localStorage.removeItem(CLAVE); } catch (e2) {}
       votos.length = 0;
       mostrar("fin");
